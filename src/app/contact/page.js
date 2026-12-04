@@ -86,7 +86,7 @@ export default function ContactPage() {
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">Send us an enquiry</h2>
             <p className="mt-2 mb-8 text-ink/55">Tell us what you need and we&apos;ll get back with pricing and availability.</p>
             <Suspense fallback={<div className="h-[520px] animate-pulse rounded-2xl bg-surface" />}>
-              <ContactForm to={company.salesEmail} />
+              <ContactForm />
             </Suspense>
           </div>
 

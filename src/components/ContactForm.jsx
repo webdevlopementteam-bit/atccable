@@ -1,8 +1,9 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, Check } from "./Icons";
+import { markPopupSeen, sendEnquiry } from "@/lib/web3forms";
 
 const field =
   "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[15px] outline-none transition placeholder:text-ink/35 hover:border-ink/20 focus:border-brand-500 focus:ring-4 focus:ring-brand-100";
@@ -20,34 +21,46 @@ function Field({ label, required, className = "", children }) {
   );
 }
 
-// No backend (static site) — the enquiry opens in the visitor's email client,
-// addressed to the sales team. Swap for an API route / form service when ready.
-export default function ContactForm({ to }) {
+// Sent through Web3Forms; on success the visitor lands on /thank-you.
+export default function ContactForm() {
+  const router = useRouter();
   const params = useSearchParams();
   const product = params.get("product") ?? "";
   const [type, setType] = useState(product ? "Project quotation" : TYPES[0]);
-  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault();
+    if (sending) return;
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    const subject = `${type}${data.product ? ` — ${data.product}` : ""} from ${data.name}`;
-    const body = [
-      `Enquiry type: ${type}`,
-      `Name: ${data.name}`,
-      `Company: ${data.company || "-"}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone}`,
-      `Product: ${data.product || "-"}`,
-      "",
-      data.message,
-    ].join("\n");
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSending(true);
+    setError("");
+    const result = await sendEnquiry({
+      subject: `${type}${data.product ? ` — ${data.product}` : ""} from ${data.name}`,
+      form: "Contact page",
+      enquiry_type: type,
+      name: data.name,
+      company: data.company || "-",
+      email: data.email,
+      phone: data.phone,
+      product: data.product || "-",
+      message: data.message,
+      ...(data.botcheck ? { botcheck: true } : {}),
+    });
+    if (result.ok) {
+      markPopupSeen();
+      router.push("/thank-you/");
+      return;
+    }
+    setError(result.message);
+    setSending(false);
   }
 
   return (
     <form onSubmit={onSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      {/* Spam trap: hidden from people, bots tick it. */}
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <fieldset className="sm:col-span-2">
         <legend className="text-sm font-medium text-ink/80">I&apos;m interested in</legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -86,12 +99,18 @@ export default function ContactForm({ to }) {
         <textarea name="message" required rows={5} className={`${field} resize-y`} placeholder="Sizes, cores, quantity, delivery location…" />
       </Field>
 
+      {error && (
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2">
+          {error}
+        </p>
+      )}
+
       <div className="flex flex-col gap-4 border-t border-line pt-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-center gap-2 text-xs text-ink/50">
-          <Check className="h-4 w-4 text-brand-500" /> Opens your email app with the enquiry pre-filled.
+          <Check className="h-4 w-4 text-brand-500" /> Our sales team replies within one working day.
         </p>
-        <button type="submit" className="btn-blue !px-8 !py-4 !text-base">
-          {sent ? <><Check className="h-4 w-4" /> Opened in email</> : <>Send enquiry <ArrowRight className="h-4 w-4" /></>}
+        <button type="submit" disabled={sending} className="btn-blue !px-8 !py-4 !text-base disabled:cursor-wait disabled:opacity-70">
+          {sending ? "Sending…" : <>Send enquiry <ArrowRight className="h-4 w-4" /></>}
         </button>
       </div>
     </form>
