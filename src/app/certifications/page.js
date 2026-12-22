@@ -2,11 +2,14 @@ import Image from "next/image";
 import { CtaBand, DownloadRow, PageHero, SectionHeading } from "@/components/ui";
 import { ArrowUpRight, ShieldCheck } from "@/components/Icons";
 import { certifications, downloads, otherCertifications, standards } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Certifications",
-  description: "BIS licences, registration, supply orders and type test certificates for ATC wires and cables.",
-};
+  description:
+    "BIS licences, registration, supply orders and type test certificates for ATC wires and cables.",
+  path: "/certifications/",
+});
 
 export default function CertificationsPage() {
   return (

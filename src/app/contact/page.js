@@ -4,11 +4,14 @@ import ContactForm from "@/components/ContactForm";
 import LocationMap from "@/components/LocationMap";
 import { ArrowUpRight, Facebook, Mail, MapPin, Phone, Shield, Truck, Box } from "@/components/Icons";
 import { company, locations, telHref } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Contact Us",
-  description: "Contact ATC Cable Pro — head office in Pitampura, three manufacturing units in Narela and Bawana, Delhi.",
-};
+  description:
+    "Contact ATC Cable Pro — head office in Pitampura, three manufacturing units in Narela and Bawana, Delhi.",
+  path: "/contact/",
+});
 
 const QUICK = [
   { icon: Phone, label: "Call us", value: company.phone, href: company.phoneHref, bg: "#e8f1fd", fg: "#0b6bcb" },

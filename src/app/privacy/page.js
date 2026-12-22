@@ -1,7 +1,13 @@
 import { PageHero } from "@/components/ui";
 import { company } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata = pageMeta({
+  title: "Privacy Policy",
+  description:
+    "How ATC Cable Pro collects, uses and protects the personal information you share when you visit our website or send us an enquiry.",
+  path: "/privacy/",
+});
 
 const sections = [
   {

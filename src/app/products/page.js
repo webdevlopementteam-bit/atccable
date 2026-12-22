@@ -5,11 +5,14 @@ import { CtaBand } from "@/components/ui";
 import { catalogueGroups, catalogueProducts } from "@/data/catalogueProducts";
 import { catalogues } from "@/data/catalogues";
 import { products } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Products",
-  description: "Browse ATC PRO wires and cables and ATCOM LED lighting from all six ATC catalogues: building wires, power and control cables, submersible cables, COB downlights, magnetic track systems and outdoor lighting.",
-};
+  description:
+    "Browse ATC PRO wires and cables and ATCOM LED lighting from all six ATC catalogues: building wires, power and control cables, submersible cables, COB downlights, magnetic track systems and outdoor lighting.",
+  path: "/products/",
+});
 
 // Order on this page: cable catalogues first, then lighting.
 const CATALOGUE_ORDER = ["atc-pro-profile", "atc-power-cables-manual", "atc-wires-cables-pricelist", "volume-iv", "project-volume-ix", "outdoor-volume-i"];

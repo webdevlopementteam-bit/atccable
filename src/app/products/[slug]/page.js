@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CtaBand, ProductCard, SpecTable } from "@/components/ui";
 import { ArrowRight, Check, Download } from "@/components/Icons";
 import { products, specialGrades } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) return {};
-  return { title: product.name, description: product.summary };
+  return pageMeta({ title: product.name, description: product.summary, path: `/products/${slug}/` });
 }
 
 export default async function ProductPage({ params }) {

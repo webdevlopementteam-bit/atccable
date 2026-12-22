@@ -14,6 +14,14 @@ import {
 import {
   certifications, company, downloads, inspectionStages, standards, stats,
 } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: { absolute: "ATC Cable Pro — ISI Marked Wires, Power Cables & LED Lighting since 1991" },
+  description:
+    "ATC Cable Pro (Accurate Transmission Cable) manufactures ISI-marked PVC building wires, XLPE & PVC power and control cables, aerial bunched cables, submersible, telecom and solar cables, plus ATCOM LED lighting — manufactured in Delhi since 1991.",
+  path: "/",
+});
 
 const reasons = [
   { icon: Shield, image: "isi", title: "ISI approved, every metre", text: "Made strictly to BIS standards and licensed to carry the ISI mark on every reel." },

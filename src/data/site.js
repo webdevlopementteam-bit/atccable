@@ -9,7 +9,7 @@ export const company = {
   formerName: "Active Industries",
   tagline: "Accurate Transmission Cable",
   founded: 1991,
-  website: "www.atccable.com",
+  website: "www.atcprocables.com",
   phone: "011-47065208",
   phoneHref: "tel:+911147065208",
   mobile: "+91 78273 72271",

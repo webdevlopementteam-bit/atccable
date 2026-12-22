@@ -6,6 +6,7 @@ export const metadata = {
   title: "Thank You",
   description: "Your enquiry has reached the ATC Cable Pro sales team.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/thank-you/" },
 };
 
 export default function ThankYouPage() {

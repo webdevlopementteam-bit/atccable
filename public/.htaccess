@@ -1,0 +1,10 @@
+# One address for the whole site: https://www.atcprocables.com
+# http:// and the bare domain (atcprocables.com) are sent there with a single 301.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\.atcprocables\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.atcprocables.com/$1 [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html

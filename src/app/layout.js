@@ -2,30 +2,21 @@ import { Poppins } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EnquiryPopup from "@/components/EnquiryPopup";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"] });
 
 export const metadata = {
-  metadataBase: new URL("https://atccable.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "ATC Cable Pro — ISI Marked Wires, Power Cables & LED Lighting since 1991",
     template: "%s · ATC Cable Pro",
   },
-  description:
-    "ATC Cable Pro (Accurate Transmission Cable) manufactures ISI-marked PVC building wires, XLPE & PVC power and control cables, aerial bunched cables, submersible, telecom and solar cables, plus ATCOM LED lighting — manufactured in Delhi since 1991.",
-  keywords: [
-    "ATC Cable Pro", "ATC Cables", "ISI wires", "PVC building wires", "IS 694", "IS 1554", "IS 7098", "IS 14255",
-    "aerial bunched cable", "XLPE cable", "submersible cable", "solar cable", "ATC PRO", "ATCOM LED", "cable manufacturer Delhi",
-  ],
   openGraph: {
-    title: "ATC Cable Pro — Accurate Transmission Cable",
-    description: "ISI-marked wires, cables and LED lighting engineered in Delhi since 1991.",
-    url: "https://atccable.com",
     siteName: "ATC Cable Pro",
     locale: "en_IN",
     type: "website",
-    images: ["/images/hero-desktop.webp"],
   },
   verification: {
     google: "aQUepi8ZYL8khDkNTFaSsXWXspfv-LCVlrnGRiZiCuE",

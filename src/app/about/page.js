@@ -11,11 +11,14 @@ import {
   britishStandards, clients, company, directors, facilityImages, inspectionStages, ledPartners, locations, profileIntro, qualityPolicy, routineTests, specialGrades, standards, stats,
   telHref, turnover, typeTests,
 } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "About Us & Quality Assurance",
-  description: "Since 1991, ATC has manufactured ISI-marked PVC & XLPE wires and cables in Delhi with rigorous quality control, in-house laboratory testing and 4 BIS licences.",
-};
+  description:
+    "Since 1991, ATC has manufactured ISI-marked PVC & XLPE wires and cables in Delhi with rigorous quality control, in-house laboratory testing and 4 BIS licences.",
+  path: "/about/",
+});
 
 const STAT_STYLE = [
   { icon: Award, bg: "#e8f1fd", fg: "#0b6bcb" },
