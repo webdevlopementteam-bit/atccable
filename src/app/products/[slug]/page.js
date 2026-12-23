@@ -2,9 +2,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { CtaBand, ProductCard, SpecTable } from "@/components/ui";
+import FaqSection from "@/components/FaqSection";
+import BuildingWireContent from "@/components/product-content/BuildingWireContent";
+import { buildingWireFaqs } from "@/data/faqs";
 import { ArrowRight, Check, Download } from "@/components/Icons";
 import { products, specialGrades } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
+
+// Products with their own long-form content and FAQs, in place of the generic overview.
+const CUSTOM_CONTENT = {
+  "pvc-insulated-building-wires": { Content: BuildingWireContent, faqs: buildingWireFaqs },
+};
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -14,13 +22,18 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) return {};
-  return pageMeta({ title: product.name, description: product.summary, path: `/products/${slug}/` });
+  return pageMeta({
+    title: product.metaTitle ? { absolute: product.metaTitle } : product.name,
+    description: product.metaDescription ?? product.summary,
+    path: `/products/${slug}/`,
+  });
 }
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
+  const custom = CUSTOM_CONTENT[slug];
 
   // Studio photos (with their own tinted background) fill the frame; scanned ones sit on white.
   const hq = product.image.includes("/home-products/") || product.imageFit === "cover";
@@ -45,9 +58,9 @@ export default async function ProductPage({ params }) {
             <div>
               <p className="eyebrow animate-fade-up">{product.category}</p>
               <h1 className="animate-fade-up mt-5 font-display text-3xl leading-[1.05] font-semibold tracking-tight text-balance text-ink md:text-5xl [animation-delay:80ms]">
-                {product.name}
+                {product.h1 ?? product.name}
               </h1>
-              <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-ink/60 [animation-delay:160ms]">{product.summary}</p>
+              <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-ink/60 [animation-delay:160ms]">{product.intro ?? product.summary}</p>
               <div className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row [animation-delay:240ms]">
                 <Link href={`/contact?product=${encodeURIComponent(product.name)}`} className="btn-primary">
                   Request a quote <ArrowRight className="h-4 w-4" />
@@ -84,6 +97,12 @@ export default async function ProductPage({ params }) {
         </div>
       </section>
 
+      {custom ? (
+        <>
+          <custom.Content />
+          <FaqSection faqs={custom.faqs} path={`/products/${slug}/`} withUrl />
+        </>
+      ) : (
       <section className="bg-white py-20 md:py-28">
         <div className="container-x grid grid-cols-1 gap-14 lg:grid-cols-[1.5fr_1fr]">
           <div>
@@ -147,6 +166,7 @@ export default async function ProductPage({ params }) {
           </div>
         )}
       </section>
+      )}
 
       {related.length > 0 && (
         <section className="border-t border-line bg-white py-20 md:py-24">

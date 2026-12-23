@@ -6,6 +6,8 @@ import HeroVideo from "@/components/HeroVideo";
 import { catalogueProducts } from "@/data/catalogueProducts";
 import { catalogues } from "@/data/catalogues";
 import { AtcProSpotlight, ClientsMarquee, ExhibitionsGallery, MissionVision, ProductFamilies } from "@/components/home/ProfileSections";
+import FaqSection from "@/components/FaqSection";
+import { homeFaqs } from "@/data/faqs";
 import { CtaBand } from "@/components/ui";
 import {
   ArrowRight, Award, Bolt, Building, Certificate, Check, Download, ExternalLink, Factory, File, Flame, Flask, Gear, Handshake, Home as HomeIcon,
@@ -488,6 +490,8 @@ export default function Home() {
       <ClientsMarquee />
 
       <ExhibitionsGallery />
+
+      <FaqSection faqs={homeFaqs} intro="Quick answers about ATC Cable Pro, our products, quality and how to buy." />
 
       <CtaBand />
     </>

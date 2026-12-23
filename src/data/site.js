@@ -143,6 +143,13 @@ export const products = [
     featured: true,
     image: "/images/home-products/building-wires.webp",
     conductor: "Copper",
+    // SEO overrides: page <title>, meta description, H1 and the hero intro paragraph.
+    metaTitle: "Multistrand Copper Building Wire ISI Mark | ATC Cable Pro",
+    metaDescription:
+      "Buy multistrand copper building wire ISI mark certified to IS 694, 1100 V. Compare sizes and current ratings. Get a bulk quote from ATC Cable Pro, Delhi.",
+    h1: "Multistrand Copper Building Wire ISI Mark",
+    intro:
+      "ATC Cable Pro has been making electrical wires and cables since 1991. Our multistrand copper building wire ISI mark certified to IS 694 is made for homes, offices and shops. The wire inside your walls has to work safely for years, so it pays to choose it carefully. Our wire is rated 1100 V, tested in our own laboratory and supplied in 45, 90 and 180-metre coils.",
     summary:
       "Single-core, multi-strand copper house wires for conduit wiring — printed “ATC Cables 1100 V” with size marking on every metre.",
     description:
