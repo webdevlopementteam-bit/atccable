@@ -17,7 +17,7 @@ export default function sitemap() {
   ];
   return pages.map(({ path, priority }) => ({
     url: SITE_URL + path,
-    changeFrequency: "monthly",
+    changeFrequency: "daily",
     priority,
   }));
 }

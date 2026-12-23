@@ -25,6 +25,7 @@ export async function generateMetadata({ params }) {
   return pageMeta({
     title: product.metaTitle ? { absolute: product.metaTitle } : product.name,
     description: product.metaDescription ?? product.summary,
+    keywords: product.keywords,
     path: `/products/${slug}/`,
   });
 }

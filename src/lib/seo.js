@@ -4,11 +4,13 @@ export const SITE_URL = "https://www.atcprocables.com";
 
 // Metadata for one page: its own title and description, a canonical URL, and Open Graph
 // tags that match the page (not one shared set for the whole site).
-// `path` must end with "/" because the site is exported with trailingSlash: true.
-export function pageMeta({ title, description, path }) {
+// `path` must end with "/" because the site uses trailingSlash: true.
+// `keywords` (optional): the page's target keyword(s), as a string or array.
+export function pageMeta({ title, description, path, keywords }) {
   return {
     title,
     description,
+    ...(keywords && { keywords }),
     alternates: { canonical: path },
     openGraph: {
       title,
