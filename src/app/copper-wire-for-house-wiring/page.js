@@ -29,6 +29,9 @@ const SIZE_CHART = [
   ["Heavy loads and sub-main lines", "6 sq mm or bigger"],
 ];
 
+const SIZE_NOTE =
+  "These are common sizes, not fixed rules. Long wire runs, high heat and many wires in one pipe may need a bigger size.";
+
 const WIRE_TYPES = [
   ["FR", "Helps slow the spread of fire", "Independent houses"],
   ["FRLS", "Slows fire and gives off less smoke", "Flats and closed spaces"],
@@ -133,15 +136,14 @@ export default function CopperWireForHouseWiringPage() {
               ]}
             />
 
-            <H2 id="size-chart">Copper Wire Size Chart for Home</H2>
-            {/* On desktop the sticky sidebar shows this chart, so the in-article table is mobile-only. */}
-            <div className="mt-6 lg:hidden">
-              <SpecTable columns={["Use", "Common copper wire size"]} rows={SIZE_CHART} caption="Copper wire size chart for home" />
+            {/* On desktop the sticky sidebar shows the size chart, so this section is mobile-only. */}
+            <div className="mt-16 lg:hidden">
+              <H2>Copper Wire Size Chart for Home</H2>
+              <div className="mt-6">
+                <SpecTable columns={["Use", "Common copper wire size"]} rows={SIZE_CHART} caption="Copper wire size chart for home" />
+              </div>
+              <P>{SIZE_NOTE}</P>
             </div>
-            <P>
-              These are common sizes, not fixed rules. Long wire runs, high heat and many wires in one pipe may need a bigger
-              size.
-            </P>
 
             <H2>How to Choose the Right Wire Size</H2>
             <P>Follow these five steps to pick the right copper wire for house wiring:</P>
@@ -281,6 +283,7 @@ export default function CopperWireForHouseWiringPage() {
                   </div>
                 ))}
               </dl>
+              <p className="mt-4 text-xs leading-relaxed text-ink/55">{SIZE_NOTE}</p>
             </div>
             <div className="rounded-3xl border border-brand-100 bg-brand-50 p-7">
               <p className="eyebrow">Get a quote</p>
