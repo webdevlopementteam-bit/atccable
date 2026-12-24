@@ -74,3 +74,35 @@ export const buildingWireFaqs = [
     a: "The best manufacturer is one with a valid BIS licence, clear size and current ratings, in-house testing and reliable supply. ATC Cable Pro is a Delhi-based option that has been making wires and cables since 1991. Compare the licence, specifications and price before you decide, or call 011-47065208 for a quote.",
   },
 ];
+
+// FAQs for /copper-wire-for-house-wiring/
+export const houseWiringFaqs = [
+  {
+    q: "Who makes the best copper wire for house wiring in Delhi?",
+    a: "ATC Cable Pro is a strong choice for copper house wire in Delhi. It has made wires and cables since 1991, has three manufacturing units in Delhi, and offers FR, FRLS and HRFR wires. Before you buy, compare the BIS licence, wire size and price with other brands.",
+  },
+  {
+    q: "Which type of copper wire is best for a home?",
+    a: "Multistrand copper wire with FR or FRLS insulation is the best choice for most homes. Choose a trusted brand with the ISI mark, and match the wire size to the load.",
+  },
+  {
+    q: "Can I use 1.5 sq mm wire for the whole house?",
+    a: "No. 1.5 sq mm wire is meant for light loads such as lights and fans. Power sockets, air conditioners and geysers need thicker wire, or the wire can overheat.",
+  },
+  {
+    q: "Which wire size is used for a 1.5 ton AC?",
+    a: "A 4 sq mm copper wire on a separate line is commonly used for a 1.5 ton AC. Check the current rating on the AC label and confirm the size with your electrician.",
+  },
+  {
+    q: "How many coils of wire are needed for a 2 BHK flat?",
+    a: "There is no fixed number because it depends on the layout and the number of points. Ask your electrician for the total length of each size and colour, then divide it by the coil length.",
+  },
+  {
+    q: "What happens if the wire size is too small?",
+    a: "A wire that is too small gets hot when it carries a heavy load. This can damage the insulation, trip the MCB, or cause a short circuit or fire.",
+  },
+  {
+    q: "How can I check if a copper wire is genuine?",
+    a: "Look for the brand name, size, voltage, ISI mark and BIS licence number on the wire or pack. You can check the licence number in the BIS Care app.",
+  },
+];

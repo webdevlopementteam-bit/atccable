@@ -12,6 +12,7 @@ export default function sitemap() {
     { path: "/catalogue/", priority: 0.8 },
     { path: "/certifications/", priority: 0.8 },
     { path: "/contact/", priority: 0.8 },
+    { path: "/copper-wire-for-house-wiring/", priority: 0.8 },
     { path: "/privacy/", priority: 0.3 },
     ...products.map((p) => ({ path: `/products/${p.slug}/`, priority: 0.7 })),
   ];

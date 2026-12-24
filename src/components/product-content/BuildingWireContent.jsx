@@ -1,38 +1,10 @@
 import Link from "next/link";
 import { SpecTable } from "@/components/ui";
-import { ArrowRight, Check } from "@/components/Icons";
+import { ArrowRight } from "@/components/Icons";
+import { Bullets, H2, P, linkCls } from "@/components/Prose";
 import { company } from "@/data/site";
 
 // Long-form SEO content for /products/pvc-insulated-building-wires/.
-
-function H2({ children }) {
-  return <h2 className="mt-16 font-display text-2xl font-semibold tracking-tight text-ink first:mt-0 md:text-3xl">{children}</h2>;
-}
-
-function P({ children }) {
-  return <p className="mt-5 text-[17px] leading-relaxed text-ink/70">{children}</p>;
-}
-
-function Bullets({ items }) {
-  return (
-    <ul className="mt-6 space-y-3">
-      {items.map((item, i) => {
-        const [label, text] = Array.isArray(item) ? item : [null, item];
-        return (
-          <li key={i} className="flex gap-3 text-[16px] leading-relaxed text-ink/75">
-            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500">
-              <Check className="h-3.5 w-3.5" />
-            </span>
-            <span>
-              {label && <strong className="font-semibold text-ink">{label}: </strong>}
-              {text}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 
 const SPECS = [
   ["Conductor", "Multistrand copper, Class 2 to IS 8130"],
@@ -50,8 +22,6 @@ const SIZES = [
   ["4.0", "56/0.3", "0.8", "24", "29", "4.95"],
   ["6.0", "84/0.3", "0.8", "31", "37", "3.30"],
 ];
-
-const linkCls = "font-medium text-brand-600 underline-offset-2 hover:underline";
 
 export default function BuildingWireContent() {
   return (
